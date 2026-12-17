@@ -2,6 +2,8 @@
 
 A browser-based hero collection tracker for Fortnite Save the World. The catalog contains 243 heroes using [PennyDB](https://pennydb.net/stw-db) and game update notes.
 
+[Open STW Heroes Viewer](https://stw-heroes-viewer.onrender.com/)
+
 ## Run locally
 
 Run `npm start` with Node.js 24 or newer, then open [STW Heroes Viewer](http://127.0.0.1:3000). The catalog and local tracker also work on a static host. Screenshot scanning and live hero details require the Node server.
@@ -42,10 +44,3 @@ Import expects the format below. Each hero’s details show its catalog ID. Prog
 ```
 
 Each import creates a new local collection and selects it. Thumbnails beyond the included heroes load from PennyDB.
-
-
-## Deploy on Render
-
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/felipe-lsc/stw-heroes-viewer)
-
-The blueprint creates one free Node.js web service. Collections remain in browser storage.
