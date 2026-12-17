@@ -1,0 +1,13 @@
+{
+  "name": "stw-heroes-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.cjs"
+  },
+  "dependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "sharp": "^0.35.6",
+    "tesseract.js": "^7.0.0"
+  }
+}

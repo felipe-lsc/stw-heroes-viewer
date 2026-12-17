@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: stw-heroes-viewer
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "24.16.0"

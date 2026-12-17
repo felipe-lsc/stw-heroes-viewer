@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1e1713">
+  <meta name="description" content="An unofficial Fortnite Save the World hero collection tracker.">
+  <title>STW Heroes Viewer</title>
+  <link rel="icon" type="image/png" href="assets/game/soldier.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=hero-editor">
+  <script defer src="catalog.js"></script>
+  <script defer src="release-dates.js"></script>
+  <script defer src="game-reference.js"></script>
+  <script defer src="collection-scan.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./" class="brand">
+        <strong>STW Heroes Viewer</strong>
+      </a>
+      <div class="topbar-actions">
+        <button class="button button-outline" id="help-button" type="button">Help</button>
+        <button class="button button-outline" id="scan-button" type="button"><span data-icon="search"></span><span>Scan screenshots</span></button>
+        <button class="button button-dark" id="collection-settings" type="button"><span data-icon="user"></span><span>Collections</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="collection" aria-labelledby="collection-title">
+      <div class="section-heading">
+        <div class="collection-heading">
+          <h1 id="collection-title">Heroes</h1>
+          <div class="collection-summary">
+            <span class="profile-label" id="profile-label">Catalog only</span>
+            <span class="overview" id="overview" aria-label="Collection totals" hidden></span>
+          </div>
+        </div>
+        <button class="button button-outline" id="manual-item" type="button">Add or edit hero</button>
+      </div>
+      <div class="class-filters" id="class-filters" role="group" aria-label="Hero class"></div>
+      <div class="toolbar">
+        <div class="filters" id="filters" aria-label="Hero status"></div>
+        <div class="search-tools">
+          <label class="search">
+            <span data-icon="search"></span>
+            <input id="search" type="search" aria-label="Search heroes" placeholder="Search heroes…">
+          </label>
+          <label class="sort rarity-filter">
+            <span data-icon="sparkles"></span>
+            <select id="rarity-filter" aria-label="Filter by catalog rarity">
+              <option value="">All rarities</option>
+              <option>Common</option>
+              <option>Uncommon</option>
+              <option>Rare</option>
+              <option>Epic</option>
+              <option>Legendary</option>
+              <option>Mythic</option>
+            </select>
+            <span data-icon="chevron-down"></span>
+          </label>
+          <button class="button button-outline grid-size" id="grid-size" type="button" aria-label="Change grid size"></button>
+          <label class="sort">
+            <span data-icon="sort"></span>
+            <select id="sort" aria-label="Sort heroes">
+              <option value="name">Name A–Z</option>
+              <option value="name-desc">Name Z–A</option>
+              <option value="type">Class</option>
+              <option value="power">Highest power rating</option>
+              <option value="released">Newest release</option>
+              <option value="oldest">Oldest release</option>
+              <option value="rarity">Highest rarity</option>
+              <option value="missing">Missing first</option>
+            </select>
+            <span data-icon="chevron-down"></span>
+          </label>
+        </div>
+      </div>
+      <div class="results" id="results" aria-live="polite"></div>
+      <div class="cards" id="cards"></div>
+      <div class="more" id="more" hidden><button type="button" class="button button-outline" id="load-more">Show more heroes <span data-icon="chevron-down"></span></button></div>
+    </section>
+
+    <footer>
+      <span>Unofficial Fortnite tracker · Game assets © Epic Games</span>
+      <span><a href="https://pennydb.net/stw-db" target="_blank" rel="noopener noreferrer">PennyDB</a> · <a href="https://fortnite.fandom.com/wiki/Heroes" target="_blank" rel="noopener noreferrer">Fortnite Wiki</a></span>
+    </footer>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <button class="close-button" id="close-dialog" type="button" aria-label="Close"><span data-icon="x"></span></button>
+    <div id="dialog-content"></div>
+  </dialog>
+</body>
+</html>
